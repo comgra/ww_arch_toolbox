@@ -7,7 +7,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 
 [project.urls]
-Repository = "https://github.com/confyww/ww_arch_toolbox"
+Repository = "https://github.com/comgra/ww_arch_toolbox"
 
 [tool.comfy]
 display_name = "WW 建筑工具箱（ww_arch_toolbox）"

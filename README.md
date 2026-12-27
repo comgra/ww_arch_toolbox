@@ -112,7 +112,7 @@ base image ──► TextEncodeQwenImage21.images.image_1  (leave image_2 empty 
 
 ```bash
 cd ComfyUI/custom_nodes
-git clone https://github.com/confyww/ww_arch_toolbox.git
+git clone https://github.com/comgra/ww_arch_toolbox.git
 ```
 
 ### 2. Requirements

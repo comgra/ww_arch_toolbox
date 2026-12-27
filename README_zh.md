@@ -150,7 +150,7 @@ thinking       ──► 思考段（默认关时为空）
 
 ```bash
 cd ComfyUI/custom_nodes
-git clone https://github.com/<你的用户名>/ww_arch_toolbox.git
+git clone https://github.com/comgra/ww_arch_toolbox.git
 ```
 
 ### 2. 依赖

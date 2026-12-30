@@ -37,6 +37,8 @@ ww_arch_toolbox/
 | `WW_ArchOutdoorStylePromptGGUF` | WW 建筑·室外风格迁移提示词（GGUF） | 与室内同模型同后端：节点内自选 PE-I2I GGUF + mmproj（`llama-cpp-python` + `Qwen35ChatHandler`），文案用 `outdoor.py` |
 | `WW_ArchIndoorStylePrompt` | WW 建筑·室内风格迁移提示词（GGUF） | 节点内自选 PE-I2I GGUF + mmproj（`llama-cpp-python` + `Qwen35ChatHandler`），文案用 `indoor.py` |
 
+> **推荐路线（v1.0.1 起）**：室外风格迁移优先使用非 GGUF 节点 `WW_ArchOutdoorStylePrompt`（9B `int8_convrot` safetensors，ComfyUI 原生 CLIP 后端）。实测对玻璃六项、天况与材质颜色规则的遵循度明显更稳，缺词与天况告警显著少于 Q5_K_S GGUF 版；室外 GGUF 节点保留作低显存/对照回退，室内仍使用 GGUF 节点。
+
 ---
 
 ## 室内 / 室外共同约定
@@ -162,8 +164,8 @@ git clone https://github.com/comgra/ww_arch_toolbox.git
 
 | 后端 | 目录 | 文件 |
 | --- | --- | --- |
-| GGUF（室内 / 室外 GGUF） | `ComfyUI/models/LLM/` | `Qwen-Image-2.1-PE-I2I.Q5_K_S.gguf`、`Qwen-Image-2.1-PE-I2I.mmproj-bf16.gguf`（同系列 PE-I2I GGUF + 对应 mmproj） |
-| CLIP（室外 CLIP） | `ComfyUI/models/text_encoders/` | `qwen3.5_9b_qwen_image_2.1_pe_i2i.*.safetensors`（文件名含 `pe_i2i` / `qwen_image_2.1` 的会被下拉优先列出） |
+| GGUF（室内 / 室外回退） | `ComfyUI/models/LLM/` | `Qwen-Image-2.1-PE-I2I.Q5_K_S.gguf`、`Qwen-Image-2.1-PE-I2I.mmproj-bf16.gguf`（同系列 PE-I2I GGUF + 对应 mmproj） |
+| CLIP（室外推荐） | `ComfyUI/models/text_encoders/` | `qwen3.5_9b_qwen_image_2.1_pe_i2i.*.safetensors`（文件名含 `pe_i2i` / `qwen_image_2.1` 的会被下拉优先列出） |
 
 ### 4. 生效
 
@@ -181,7 +183,7 @@ git clone https://github.com/comgra/ww_arch_toolbox.git
 
 | 版本 | 日期 | 变更 |
 | --- | --- | --- |
-| v1.0.1 | 2026-12-30 | 室外提示词规则定型：天况与云量中立化、非玻璃实体材质与颜色迁移、玻璃固定六项光学描述、基于清洗正文的一次通过判定、强化 JSON/元说明/编辑指令清洗与质检告警 |
+| v1.0.1 | 2026-12-30 | 室外提示词规则定型（主要面向非 GGUF 室外节点，并推荐其作为首选）：天况与云量中立化、非玻璃实体材质与颜色迁移、玻璃固定六项光学描述、基于清洗正文的一次通过判定、强化 JSON/元说明/编辑指令清洗与质检告警 |
 | v1.0.0 | 2026-12-27 | 首个公开版本：室内 GGUF、室外 CLIP、室外 GGUF 三个风格迁移提示词节点；统一槽口/参数/清洗/重试；`extra_prompt` 附加要求；关闭流式文本框 |
 
 版本号规则（语义化版本 `主.次.修`）：

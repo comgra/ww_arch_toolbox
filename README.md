@@ -1,6 +1,6 @@
 # WW Arch Toolbox (ww_arch_toolbox)
 
-> Current version: **v1.0.0** — see [Version History](#version-history) · [中文说明](./README_zh.md)
+> Current version: **v1.0.1** — see [Version History](#version-history) · [中文说明](./README_zh.md)
 
 A ComfyUI custom node pack for architectural visualization: it feeds a **base image** (line drawing / white model / raw structure) plus a **style reference** into a local VLM or text encoder, and produces a Chinese prompt ready for **Qwen-Image 2.1**. The base image locks structure, camera angle and composition; the style image only supplies materials, colors, lighting and soft-furnishing cues, and never enters the diffusion pass.
 
@@ -142,6 +142,7 @@ Restart ComfyUI after changing code or `prompts/*.py`. Press F5 in the browser w
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| v1.0.1 | 2026-12-30 | Stabilized outdoor prompt rules: neutral sky/cloud descriptions, material & color transfer for non-glass parts, fixed six-item glass optics, single-pass acceptance judged on cleaned text, stronger JSON/meta/edit-instruction stripping and quality warnings |
 | v1.0.0 | 2026-12-27 | First public release: interior GGUF, exterior GGUF, exterior CLIP prompt nodes; unified slots, parameters, cleaning and retry; `extra_prompt`; streaming text disabled |
 
 Semantic versioning `MAJOR.MINOR.PATCH`:

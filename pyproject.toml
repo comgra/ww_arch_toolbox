@@ -1,6 +1,6 @@
 [project]
 name = "ww_arch_toolbox"
-version = "1.0.0"
+version = "1.0.1"
 description = "ComfyUI 建筑室内/室外风格迁移提示词节点（底图+风格图 → Qwen-Image 提示词）"
 license = { text = "MIT" }
 readme = "README.md"

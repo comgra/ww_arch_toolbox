@@ -10,4 +10,5 @@ requires-python = ">=3.10"
 Repository = "https://github.com/comgra/ww_arch_toolbox"
 
 [tool.comfy]
-display_name = "WW 建筑工具箱（ww_arch_toolbox）"
+PublisherId = "comgra"
+DisplayName = "WW Arch Toolbox"

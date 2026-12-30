@@ -1,6 +1,6 @@
 # WW Arch Toolbox (ww_arch_toolbox)
 
-> Current version: **v1.0.1** — see [Version History](#version-history) · [中文说明](./README_zh.md)
+> Current version: **v1.1.0** — see [Version History](#version-history) · [中文说明](./README_zh.md)
 
 A ComfyUI custom node pack for architectural visualization: it feeds a **base image** (line drawing / white model / raw structure) plus a **style reference** into a local VLM or text encoder, and produces a Chinese prompt ready for **Qwen-Image 2.1**. The base image locks structure, camera angle and composition; the style image only supplies materials, colors, lighting and soft-furnishing cues, and never enters the diffusion pass.
 
@@ -12,9 +12,9 @@ All nodes live under the category `WW/建筑工具箱` and expose the same slot 
 | --- | --- | --- | --- |
 | `WW_ArchIndoorStylePrompt` | WW 建筑·室内风格迁移提示词（GGUF） | `llama-cpp-python` + `Qwen35ChatHandler`, GGUF + mmproj | ★★★ Interior |
 | `WW_ArchOutdoorStylePromptGGUF` | WW 建筑·室外风格迁移提示词（GGUF） | Same as interior, uses `prompts/outdoor.py` | ★☆ Exterior fallback / comparison |
-| `WW_ArchOutdoorStylePrompt` | WW 建筑·室外风格迁移提示词 | Node-local Qwen-Image PE-I2I safetensors (`models/text_encoders`, `clip_type=qwen_image`) | ★★★ Exterior (recommended, v1.0.1+) |
+| `WW_ArchOutdoorStylePrompt` | WW 建筑·室外风格迁移提示词 | Node-local Qwen-Image PE-I2I safetensors (`models/text_encoders`, `clip_type=qwen_image`) | ★★★ Exterior (recommended, v1.1.0+) |
 
-> **Recommended path since v1.0.1**: use the non-GGUF `WW_ArchOutdoorStylePrompt` (9B `int8_convrot` safetensors on the native ComfyUI CLIP backend) for all exterior work. In side-by-side tests it followed the glass/atmosphere/material rules more reliably, with substantially fewer missing-term and sky warnings than the Q5_K_S GGUF node. Keep `WW_ArchOutdoorStylePromptGGUF` as a lower-VRAM / comparison fallback; interior still uses the GGUF node. Node display names are in Chinese by design.
+> **Recommended path since v1.1.0**: use the non-GGUF `WW_ArchOutdoorStylePrompt` (9B `int8_convrot` safetensors on the native ComfyUI CLIP backend) for all exterior work. In side-by-side tests it followed the glass/atmosphere/material rules more reliably, with substantially fewer missing-term and sky warnings than the Q5_K_S GGUF node. Keep `WW_ArchOutdoorStylePromptGGUF` as a lower-VRAM / comparison fallback; interior still uses the GGUF node. Node display names are in Chinese by design.
 
 ## Directory Layout
 
@@ -142,7 +142,7 @@ Restart ComfyUI after changing code or `prompts/*.py`. Press F5 in the browser w
 
 | Version | Date | Changes |
 | --- | --- | --- |
-| v1.0.1 | 2026-12-30 | Stabilized outdoor prompt rules (primarily for the non-GGUF exterior node, now the recommended primary path): neutral sky/cloud descriptions, material & color transfer for non-glass parts, fixed six-item glass optics, single-pass acceptance judged on cleaned text, stronger JSON/meta/edit-instruction stripping and quality warnings |
+| v1.1.0 | 2026-12-30 | Stabilized outdoor prompt rules (primarily for the non-GGUF exterior node, now the recommended primary path): neutral sky/cloud descriptions, material & color transfer for non-glass parts, fixed six-item glass optics, single-pass acceptance judged on cleaned text, stronger JSON/meta/edit-instruction stripping and quality warnings |
 | v1.0.0 | 2026-12-27 | First public release: interior GGUF, exterior GGUF, exterior CLIP prompt nodes; unified slots, parameters, cleaning and retry; `extra_prompt`; streaming text disabled |
 
 Semantic versioning `MAJOR.MINOR.PATCH`:
